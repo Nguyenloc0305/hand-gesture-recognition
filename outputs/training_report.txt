@@ -1,0 +1,61 @@
+========================================
+P5 TRAINING REPORT
+========================================
+Run name: mobilenet_v2_feature_unweighted
+Model: MobileNetV2
+Pretrained: YES
+Transfer mode: Feature Extraction
+Weighted loss: NO
+Device: cpu
+Train samples: 3807
+Validation samples: 814
+Test samples: 813 (NOT USED IN P5 METRIC EVALUATION)
+Batch size: 32
+Max epochs: 20
+Epochs completed: 20
+Early stopping: Not triggered
+Best epoch: 19
+Total training time: 2352.25 seconds
+Frozen backbone BatchNorm strategy: eval mode during training
+
+========================================
+BEST VALIDATION METRICS
+========================================
+Validation Loss: 0.164335
+Validation Accuracy: 0.965602
+Validation Macro Precision: 0.968648
+Validation Macro Recall: 0.961024
+Validation Macro F1: 0.964673
+Validation Weighted F1: 0.965436
+
+========================================
+TRAINING CONFIG
+========================================
+LR: 0.001
+Final LR: 0.0005
+Weight decay: 0.0001
+Optimizer: AdamW
+Scheduler: ReduceLROnPlateau (validation Macro F1)
+Early stopping patience: 5
+
+========================================
+CLASS IMBALANCE
+========================================
+Class weights: N / (C * n_i)
+A: 0.681525
+B: 1.536320
+C: 1.324635
+Five: 1.149457
+Point: 0.598585
+V: 1.705645
+Applied: NO
+
+========================================
+OBSERVATION
+========================================
+- Best validation Macro F1 đạt ở epoch 19.
+- Validation tương đối ổn định; chưa thấy khoảng cách overfitting lớn theo heuristic đơn giản.
+- Validation Macro F1 đã cải thiện so với epoch đầu.
+- Có thể cân nhắc weighted loss hoặc partial fine-tuning như experiment riêng sau baseline.
+- Test set không được dùng; final test evaluation dành cho P6.
+========================================

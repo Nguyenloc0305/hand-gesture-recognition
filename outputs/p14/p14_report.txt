@@ -1,0 +1,99 @@
+========================================
+P14 AUTOMATIC BEST-15 FEATURE SELECTION
+========================================
+
+Purpose:
+Automatically select 15 features from OLD15 + NEW15 pool.
+Training: YES, TRAIN/VALIDATION only
+Test used: NO
+P13 used for training: NO
+
+POOL
+OLD features: 15
+NEW features: 15
+Total: 30
+
+SELECTION METHOD
+Stage A: TRAIN quality/redundancy diagnostic
+Stage B: TRAIN ANOVA + mutual information
+Stage C: TRAIN ExtraTrees importance
+Stage D: 5-fold TRAIN-only greedy forward selection
+Selection score: 0.70 Macro F1 + 0.20 priority recall + 0.10 minimum recall
+
+SELECTED 15
+1. old_index_middle_distance
+2. old_ring_extension
+3. new_index_middle_spread_angle
+4. new_middle_flexion
+5. new_index_pinky_total_spread_angle
+6. old_index_extension
+7. old_middle_extension
+8. new_ring_flexion
+9. old_pinky_extension
+10. old_middle_straightness
+11. new_index_extension_ratio
+12. old_index_pinky_spread
+13. new_middle_extension_ratio
+14. new_index_flexion
+15. old_index_straightness
+OLD selected: 8
+NEW selected: 7
+
+TRAIN CV
+Macro F1: 0.960933
+Priority recall mean: 0.952198
+Minimum class recall: 0.925051
+
+VALIDATION COMPARISON
+E0_ROI_CNN
+Accuracy: 0.985411
+Macro F1: 0.983888
+Priority Recall: 0.987900
+E1_OLD15
+Accuracy: 0.994695
+Macro F1: 0.995930
+Priority Recall: 0.998775
+E2_NEW15
+Accuracy: 0.994695
+Macro F1: 0.995930
+Priority Recall: 0.998775
+E3_AUTO15
+Accuracy: 0.994695
+Macro F1: 0.995930
+Priority Recall: 0.998775
+E3 Hard3 Recall: 0.998366
+E3 Min Class Recall: 0.984772
+
+AUTO15 PER CLASS
+A Recall: 0.984772
+B Recall: 1.000000
+C Recall: 1.000000
+Five Recall: 1.000000
+Point Recall: 0.995098
+V Recall: 1.000000
+
+PAIR CONFUSIONS
+C -> Five: 0
+Five -> C: 0
+Point -> V: 1
+V -> Point: 0
+
+SELECTION VERDICT
+AUTO15: SELECTED
+Reason: Macro tolerance=PASS; priority tolerance=PASS; min-recall major-degradation guard (0.020)=PASS. Engineering heuristics, not significance tests.
+
+DEPLOYMENT
+demo_before.py
+demo_after.py
+demo_optimized.py
+demo_auto15.py
+
+LIMITATIONS
+- Feature selection uses original dataset train distribution.
+- Offline validation may not predict live behavior.
+- P13 revealed live trade-offs but was not used for selection.
+- MediaPipe remains required for geometric features.
+- Live verification of AUTO15 requires a new controlled session.
+- Consecutive webcam frames are not part of training.
+
+========================================

@@ -1,0 +1,13 @@
+{
+  "selected_input_strategy": "hybrid_candidate",
+  "roi_detector": "mediapipe",
+  "roi_padding_ratio": 0.2,
+  "validation_detection_coverage": 0.9262899262899262,
+  "fullframe_macro_f1": 0.9680529322246677,
+  "fullframe_detected_subset_macro_f1": 0.9650446323490378,
+  "roi_macro_f1_detected_subset": 0.9838880321431266,
+  "roi_effective_correct_rate": 0.9127764127764127,
+  "reason": "ROI classifier is competitive, but 92.63% validation coverage makes ROI-only deployment risky; consider fallback in P9.",
+  "test_used": false,
+  "webcam_implemented": false
+}

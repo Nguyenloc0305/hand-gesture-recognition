@@ -1,0 +1,42 @@
+{
+  "default_model": "mobilenet_v2",
+  "comparison_model": "resnet18",
+  "num_classes": 6,
+  "class_names": [
+    "A",
+    "B",
+    "C",
+    "Five",
+    "Point",
+    "V"
+  ],
+  "class_to_idx": {
+    "A": 0,
+    "B": 1,
+    "C": 2,
+    "Five": 3,
+    "Point": 4,
+    "V": 5
+  },
+  "input_size": 224,
+  "input_channels": 3,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "pretrained": true,
+  "baseline_transfer_mode": "feature_extraction",
+  "softmax_in_model": false,
+  "seed": 42,
+  "torch_version": "2.13.0+cpu",
+  "torchvision_version": "0.28.0+cpu",
+  "training_status": "not_trained"
+}

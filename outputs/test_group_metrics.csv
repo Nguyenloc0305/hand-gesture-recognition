@@ -1,0 +1,4 @@
+﻿original_group,support,classes_present,class_coverage,accuracy,macro_f1_present_classes
+complex,7,"B,C,Five,Point",4,0.7142857142857143,0.6309523809523809
+train,794,"A,B,C,Five,Point,V",6,0.9193954659949622,0.909623302496759
+uniform,12,"C,Five,Point,V",4,1.0,1.0

@@ -1,0 +1,149 @@
+========================================
+P12 OPTIMIZED 15 GEOMETRIC FEATURES
+========================================
+
+Purpose:
+Redesign geometric feature representation for A/B/C/Five/Point/V.
+
+Test split used:
+NO
+
+P11 data used for training:
+NO
+
+Historical P11 informed feature redesign:
+YES (failure modes supplied as context only)
+
+----------------------------------------
+OLD FEATURE SET
+----------------------------------------
+
+5 tip-to-wrist extension distances
+5 one-joint straightness features
+5 fingertip distances
+
+----------------------------------------
+NEW FEATURE SET
+----------------------------------------
+
+5 finger extension ratios
+5 multi-joint flexion features
+1 thumb-index aperture
+4 angular spread features
+
+----------------------------------------
+INVARIANCE
+----------------------------------------
+
+Translation sanity: PASS
+Scale sanity: PASS
+Rotation sanity: PASS
+
+----------------------------------------
+E0 — ROI CNN
+----------------------------------------
+
+Accuracy: 0.985411
+Macro Precision: 0.979338
+Macro Recall: 0.989396
+Macro F1: 0.983888
+Weighted F1: 0.985675
+A Recall: 0.984772
+B Recall: 1.000000
+C Recall: 1.000000
+Five Recall: 1.000000
+Point Recall: 0.965686
+V Recall: 0.985915
+
+----------------------------------------
+E1 — OLD 15 FEATURES
+----------------------------------------
+
+Accuracy: 0.994695
+Macro Precision: 0.995258
+Macro Recall: 0.996645
+Macro F1: 0.995930
+Weighted F1: 0.994697
+A Recall: 0.984772
+B Recall: 1.000000
+C Recall: 1.000000
+Five Recall: 1.000000
+Point Recall: 0.995098
+V Recall: 1.000000
+
+----------------------------------------
+E2 — NEW 15 FEATURES
+----------------------------------------
+
+Best epoch: 4
+Accuracy: 0.994695
+Macro Precision: 0.995258
+Macro Recall: 0.996645
+Macro F1: 0.995930
+Weighted F1: 0.994697
+A Recall: 0.984772
+B Recall: 1.000000
+C Recall: 1.000000
+Five Recall: 1.000000
+Point Recall: 0.995098
+V Recall: 1.000000
+A F1: 0.992327
+B F1: 1.000000
+C F1: 1.000000
+Five F1: 1.000000
+Point F1: 0.990244
+V F1: 0.993007
+
+----------------------------------------
+PAIR CONFUSIONS (E2)
+----------------------------------------
+
+C -> Five: 0
+Five -> C: 0
+Point -> V: 1
+V -> Point: 0
+Point -> C: 0
+C -> Point: 0
+
+----------------------------------------
+CHANGE E2 VS E1
+----------------------------------------
+
+Accuracy: +0.000000
+Macro F1: +0.000000
+C Recall: +0.000000
+Five Recall: +0.000000
+Point Recall: +0.000000
+V Recall: +0.000000
+
+----------------------------------------
+SELECTION
+----------------------------------------
+
+Selected feature set: NEW_15
+Selected checkpoint: models/p12/best_feature_fusion_v2_model.pth
+Reason: E2 validation Macro F1 is at least E1 with the controlled architecture and same validation frames.
+0.002 is an engineering heuristic, not a significance threshold.
+
+----------------------------------------
+DEPLOYMENT
+----------------------------------------
+
+Baseline demo: demo_before.py
+Old feature demo: demo_after.py
+Optimized feature demo: demo_optimized.py
+
+----------------------------------------
+LIMITATIONS
+----------------------------------------
+
+- P11 live benchmark influenced feature redesign conceptually.
+- P11 frames were not used to train P12.
+- Test split remains unused.
+- Offline validation does not guarantee webcam performance.
+- MediaPipe detector remains a deployment dependency.
+- Live verification must be performed after P12 selection.
+
+========================================
+P12 PASS
+========================================

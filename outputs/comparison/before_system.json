@@ -1,0 +1,10 @@
+{
+  "system": "P9 hybrid baseline",
+  "roi_model": "models/p8/best_roi_model.pth",
+  "fullframe_model": "models/p7/best_weighted_model.pth",
+  "geometric_features": false,
+  "num_geometric_features": 0,
+  "roi_checkpoint_sha256": "b63dedd44c62acd20a1981c4eeb391ba577e2dae28180d20e2f3524baf0db859",
+  "fullframe_checkpoint_sha256": "08ba2519b69e652deb575f0ad88d2c16ff3c11e954ce6b479f034dac04a723ca",
+  "historical_webcam_report": "outputs/comparison/before_webcam_report.txt"
+}

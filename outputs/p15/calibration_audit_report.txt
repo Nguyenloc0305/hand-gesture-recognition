@@ -1,0 +1,21 @@
+P15 CALIBRATION DATA QUALITY REPORT
+
+Audit status: PASS
+Samples: 1350
+Duplicate filepaths: 0
+Missing files: 0
+Invalid samples: 0
+Blur flags (diagnostic only): 103
+Very-near temporal duplicates, dHash <= 3 (diagnostic only): 235
+No samples were deleted automatically.
+ROI montage requires human visual review.
+
+PER CLASS
+A: target=150, actual=150, valid=150, invalid=0
+B: target=150, actual=150, valid=150, invalid=0
+C: target=250, actual=250, valid=250, invalid=0
+Five: target=300, actual=300, valid=300, invalid=0
+Point: target=200, actual=200, valid=200, invalid=0
+V: target=300, actual=300, valid=300, invalid=0
+
+Temporal groups/split: run prepare_live_calibration.py after all targets pass.

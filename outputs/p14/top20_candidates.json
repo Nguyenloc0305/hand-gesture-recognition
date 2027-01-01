@@ -1,0 +1,30 @@
+{
+  "candidate_feature_names": [
+    "new_index_extension_ratio",
+    "old_index_straightness",
+    "old_ring_extension",
+    "new_index_middle_spread_angle",
+    "old_index_middle_distance",
+    "old_middle_straightness",
+    "old_pinky_straightness",
+    "old_ring_straightness",
+    "old_middle_extension",
+    "old_index_extension",
+    "new_index_flexion",
+    "new_ring_extension_ratio",
+    "old_pinky_extension",
+    "new_pinky_extension_ratio",
+    "new_middle_extension_ratio",
+    "new_ring_flexion",
+    "new_pinky_flexion",
+    "new_index_pinky_total_spread_angle",
+    "new_middle_flexion",
+    "old_index_pinky_spread"
+  ],
+  "candidate_pool_size": 20,
+  "basis": "TRAIN-only composite score",
+  "correlation_policy": "diagnostic; correlated candidates retained when potentially additive",
+  "validation_used": false,
+  "test_used": false,
+  "p13_used": false
+}

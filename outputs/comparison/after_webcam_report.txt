@@ -1,0 +1,23 @@
+========================================
+AFTER — CNN + 15 GEOMETRIC FEATURES RUNTIME STATISTICS
+========================================
+Frames processed: 1387
+Fusion frames: 1137
+Fallback frames: 250
+No-hand frames: 205
+Unknown frames: 846
+Unknown rate: 0.609950
+Average FPS: 20.207
+Average inference time: 31.849 ms
+
+GESTURE COUNTS
+A: 91
+B: 61
+C: 0
+Five: 59
+Point: 43
+V: 82
+Unknown: 846
+No hand: 205
+
+Runtime statistics without ground-truth are not accuracy.

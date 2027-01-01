@@ -1,0 +1,197 @@
+========================================
+P10 CNN + 15 GEOMETRIC FEATURE FUSION
+========================================
+
+Pre-P10 audit:
+PASS
+
+Historical baseline preserved:
+YES
+
+Test used:
+NO
+
+----------------------------------------
+BEFORE SYSTEM
+----------------------------------------
+
+Entry:
+demo_before.py
+
+ROI model:
+models/p8/best_roi_model.pth
+
+Fallback:
+models/p7/best_weighted_model.pth
+
+Geometric features:
+NO
+
+Historical P9 runtime statistics (no ground-truth):
+Frames: 416
+Unknown: 244
+Unknown rate: 0.586538
+A: 0
+B: 68
+C: 0
+Five: 22
+Point: 5
+V: 0
+
+----------------------------------------
+GEOMETRIC FEATURES
+----------------------------------------
+
+Number:
+15
+
+Feature names:
+thumb_extension, index_extension, middle_extension, ring_extension,
+pinky_extension, thumb_straightness, index_straightness,
+middle_straightness, ring_straightness, pinky_straightness,
+thumb_index_distance, index_middle_distance, middle_ring_distance,
+ring_pinky_distance, index_pinky_spread
+
+Scaler:
+train-only
+
+Train detected support:
+3504
+
+Val detected support:
+754
+
+Landmark replay failures:
+0
+
+----------------------------------------
+ROI CNN REFERENCE
+----------------------------------------
+
+Val support:
+754
+
+Accuracy:
+0.985411
+
+Macro F1:
+0.983888
+
+V Recall:
+0.985915
+
+V F1:
+0.933333
+
+----------------------------------------
+FEATURE FUSION
+----------------------------------------
+
+Fusion:
+6 CNN logits + 15 geometry
+
+Input dim:
+21
+
+Hidden:
+64
+
+Output:
+6 raw logits
+
+Best epoch:
+2
+
+Validation Accuracy:
+0.994695
+
+Validation Macro Precision:
+0.995258
+
+Validation Macro Recall:
+0.996645
+
+Validation Macro F1:
+0.995930
+
+Weighted F1:
+0.994697
+
+A F1: 0.992327
+B F1: 1.000000
+C F1: 1.000000
+Five F1: 1.000000
+Point F1: 0.990244
+V F1: 0.993007
+
+V Recall: 1.000000
+Point Recall: 0.995098
+V -> Point: 0
+Point -> V: 1
+
+----------------------------------------
+CHANGE VS ROI CNN
+----------------------------------------
+
+Accuracy:
++0.009284
+
+Macro F1:
++0.012042
+
+V Recall:
++0.014085
+
+V F1:
++0.059674
+
+----------------------------------------
+AFTER SYSTEM
+----------------------------------------
+
+Entry:
+demo_after.py
+
+MediaPipe success:
+P8 ROI raw logits + 15 standardized geometric features -> P10 fusion
+
+MediaPipe fail:
+P7 full-frame fallback
+
+Geometric features:
+15
+
+Confidence thresholds:
+Fusion=0.80, fallback=0.85
+
+Runtime report:
+Created after a real `python demo_after.py` session. Runtime statistics without
+ground-truth are not accuracy.
+
+----------------------------------------
+VERIFICATION
+----------------------------------------
+
+Feature tests: PASS
+Fusion model test: PASS
+Checkpoint reload/full sample: PASS
+demo_before static startup: PASS
+demo_after static startup: PASS
+P8 CNN frozen: YES
+P1-P9 overwritten: NO
+
+----------------------------------------
+LIMITATIONS
+----------------------------------------
+
+- Fusion depends on MediaPipe landmarks.
+- MediaPipe detector coverage remains a bottleneck.
+- Test split was not used.
+- Webcam domain shift remains.
+- Runtime statistics without labels are not accuracy.
+- Dataset has no subject/video ID.
+
+========================================
+P10 PASS
+========================================
+

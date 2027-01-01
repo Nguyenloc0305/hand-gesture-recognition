@@ -1,0 +1,50 @@
+BÁO CÁO DATASET AUDIT (P1)
+================================
+Dataset được yêu cầu: dataset
+Dataset root thực tế đã quét: dataset
+Số class: 6 (A, B, C, Five, Point, V)
+Tổng số ảnh: 5434
+Ảnh hợp lệ: 5434
+Ảnh corrupt/lỗi: 0
+Định dạng: bmp:5434
+Image mode: RGB:5434
+Số channel: 3:5434
+Kích thước phổ biến: 66x76:1574; 68x80:500; 78x90:496; 70x82:472; 76x88:462; 100x100:316; 66x78:200; 64x74:170; 384x288:154; 72x84:148
+Min/max width: 50/384
+Min/max height: 50/320
+Tỷ lệ lớp lớn nhất/nhỏ nhất: 2.86x
+
+PHÂN BỐ CLASS
+- A: 1329 (24.46%)
+- B: 589 (10.84%)
+- C: 684 (12.59%)
+- Five: 788 (14.50%)
+- Point: 1514 (27.86%)
+- V: 530 (9.75%)
+
+PHÂN TÍCH FILENAME
+class          train   complex   uniform   unknown
+--------------------------------------------------
+A               1329         0         0         0
+B                487        41        61         0
+C                572        47        65         0
+Five             654        58        76         0
+Point           1395        54        65         0
+V                435        38        57         0
+
+Lưu ý: train/complex/uniform chỉ là metadata lấy từ filename; P1 không coi chúng là split.
+
+NHẬN XÉT THỊ GIÁC (xem outputs/dataset_samples.png để đối chiếu)
+- Tất cả file được mã hóa RGB 3 kênh, độ phân giải thấp; một số mẫu có nội dung gần grayscale.
+- Bàn tay/cẳng tay xuất hiện trong khung nhưng nhìn chung chưa được crop sát quanh bàn tay.
+- Ảnh chưa segmentation: nền và các vật thể/cảnh phía sau vẫn còn rõ.
+- Nền có cả cảnh trong nhà/ngoài trời và mức độ phức tạp khác nhau.
+- Hướng, vị trí và tỷ lệ bàn tay thay đổi; cần giữ ROI webcam tương thích với kiểu ảnh này.
+- Có dấu hiệu khác nhau về tay/người và điều kiện chụp, nhưng không thể xác minh danh tính người chỉ từ ảnh.
+- Nhóm complex và uniform có khác biệt nền có chủ đích; A không có hai nhóm này.
+  Đây mới là metadata/quan sát, không phải bằng chứng để tự động dùng làm validation hoặc test.
+
+CẢNH BÁO
+- Không có cảnh báo cấu trúc dataset.
+- Không phát hiện ảnh corrupt.
+- Kiểm tra duplicate/hash và data leakage thuộc P2, chưa thực hiện trong P1.

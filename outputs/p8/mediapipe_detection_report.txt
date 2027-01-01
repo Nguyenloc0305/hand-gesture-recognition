@@ -1,0 +1,59 @@
+========================================
+P8 MEDIAPIPE DETECTION REPORT
+========================================
+Scope: frozen train + validation only
+Test images inspected: NO
+
+Detector: MediaPipe Hands static_image_mode=True, max_num_hands=1
+Multiple-hand rule: largest landmark bounding-box area (supported when max_num_hands > 1)
+Min detection confidence: 0.50
+ROI padding ratio: 0.20
+
+Train+Validation total: 4621
+Detected: 4258
+Failed: 363
+Coverage: 0.921446
+Audit time: not retained after manifest reuse
+
+========================================
+PER CLASS
+========================================
+A: support=1130, detected=1073, failed=57, coverage=0.949558, ROI area mean=0.120154, median=0.117596
+B: support=501, detected=463, failed=38, coverage=0.924152, ROI area mean=0.234583, median=0.234450
+C: support=582, detected=511, failed=71, coverage=0.878007, ROI area mean=0.190007, median=0.181419
+Five: support=670, detected=643, failed=27, coverage=0.959701, ROI area mean=0.332154, median=0.235642
+Point: support=1287, detected=1178, failed=109, coverage=0.915307, ROI area mean=0.231391, median=0.228070
+V: support=451, detected=390, failed=61, coverage=0.864745, ROI area mean=0.254663, median=0.248804
+
+========================================
+PER SPLIT
+========================================
+train: support=3807, detected=3504, failed=303, coverage=0.920410, ROI area mean=0.222210, median=0.199337
+val: support=814, detected=754, failed=60, coverage=0.926290, ROI area mean=0.187641, median=0.183595
+
+========================================
+ORIGINAL GROUP
+========================================
+train: support=4078, detected=3777, failed=301, coverage=0.926189, ROI area mean=0.193582, median=0.185294
+complex: support=231, detected=221, failed=10, coverage=0.956710, ROI area mean=0.374548, median=0.306250
+uniform: support=312, detected=260, failed=52, coverage=0.833333, ROI area mean=0.408347, median=0.335600
+
+========================================
+ENGINEERING GATE
+========================================
+Detection coverage status: LIMITATION (90-95%)
+Thresholds are engineering heuristics, not scientific significance thresholds.
+A has no complex/uniform source group in the frozen metadata.
+
+Failure observations: visual review required; no cause is inferred automatically.
+ROI quality: PENDING MANUAL VISUAL REVIEW.
+MediaPipe ROI reduces background context; it does not remove background completely.
+========================================
+
+========================================
+PHASE A QUALITY REVIEW
+========================================
+BBox validation: PASS
+Visual quality: PASS
+Review notes: Representative crops retain fingertips, thumb, and wrist; 20 percent padding is visually sound. Some boxes touch source-image edges, but no systematic ROI clipping is visible. Overall coverage is 92.14 percent; class-dependent detection bias is material, especially V (86.47 percent) and C (87.80 percent), and must remain an explicit limitation.
+Training allowed: YES

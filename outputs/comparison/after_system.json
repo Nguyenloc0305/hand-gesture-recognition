@@ -1,0 +1,13 @@
+{
+  "system": "P10 CNN + 15 geometric feature fusion",
+  "entry": "demo_after.py",
+  "fusion_checkpoint": "models/p10/best_feature_fusion_model.pth",
+  "roi_model": "models/p8/best_roi_model.pth",
+  "fullframe_fallback": "models/p7/best_weighted_model.pth",
+  "geometric_features": true,
+  "num_geometric_features": 15,
+  "fusion_input_dim": 21,
+  "fusion_hidden_dim": 64,
+  "test_used": false,
+  "live_report_available": false
+}

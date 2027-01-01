@@ -1,0 +1,73 @@
+========================================
+P15 LIVE DOMAIN CALIBRATION
+========================================
+
+Purpose: Adapt geometric/CNN fusion classifier to real webcam domain.
+Test split used: NO
+P11 used: NO
+P13 used: NO
+
+CALIBRATION DATASET
+A: 150
+B: 150
+C: 250
+Five: 300
+Point: 200
+V: 300
+Total: 1350
+Train: 1065
+Val: 285
+Temporal grouping: YES
+
+P14 BEFORE ADAPTATION ON CALIBRATION VAL
+Accuracy: 0.803509
+Macro F1: 0.811699
+A Recall: 1.000000
+B Recall: 1.000000
+C Recall: 0.545455
+Five Recall: 0.783333
+Point Recall: 0.960000
+V Recall: 0.733333
+
+P15 CALIBRATED ON CALIBRATION VAL
+Accuracy: 0.989474
+Macro F1: 0.987790
+A Recall: 1.000000
+B Recall: 1.000000
+C Recall: 1.000000
+Five Recall: 0.950000
+Point Recall: 1.000000
+V Recall: 1.000000
+
+DELTA LIVE-DOMAIN VALIDATION
+Accuracy: +0.185965
+Macro F1: +0.176091
+C Recall: +0.454545
+Five Recall: +0.166667
+Point Recall: +0.040000
+V Recall: +0.266667
+
+ORIGINAL VALIDATION RETENTION
+P14 original Macro F1: 0.995930
+P15 original Macro F1: 0.995930
+Delta: +0.000000
+Original-domain degradation flag: NO
+
+MODEL SELECTION
+Scratch score: 0.985566
+Warm-start score: 0.953871
+Selected: SCRATCH
+Checkpoint: models/p15/best_calibrated_fusion_model.pth
+
+DEPLOYMENT
+Final demo: python demo_calibrated.py
+
+LIMITATIONS
+- Calibration dataset uses same camera/user environment.
+- This is domain adaptation, not subject-independent validation.
+- Calibration samples may not generalize to other users/cameras.
+- MediaPipe remains a dependency.
+- Final independent live verification is still required.
+- Original dataset test split remains unused.
+
+========================================

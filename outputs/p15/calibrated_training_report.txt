@@ -1,0 +1,28 @@
+P15 CALIBRATED TRAINING REPORT
+
+P8 CNN frozen: YES
+P14 AUTO15 features/scaler fixed: YES
+Training domains: original TRAIN + calibration TRAIN
+Sampling target: 60% original / 40% calibration
+Test/P11/P13 used: NO
+
+SCRATCH
+Best epoch: 22
+Selection score: 0.985566
+Original val Macro F1: 0.995930
+Calibration val Macro F1: 0.987790
+Calibration priority recall: 0.987500
+Calibration min recall: 0.950000
+Training seconds: 4.81
+
+WARMSTART
+Best epoch: 11
+Selection score: 0.953871
+Original val Macro F1: 0.991169
+Calibration val Macro F1: 0.956466
+Calibration priority recall: 0.947576
+Calibration min recall: 0.883333
+Training seconds: 2.84
+
+Selected: SCRATCH
+Checkpoint: models/p15/best_calibrated_fusion_model.pth

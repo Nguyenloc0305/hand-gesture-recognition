@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "sample_id": "A_live_000076",
+  "output_shape": [
+    1,
+    6
+  ],
+  "pool_shape": [
+    30
+  ],
+  "selected_shape": [
+    1,
+    15
+  ],
+  "p8_cnn_frozen": true,
+  "test_used": false,
+  "P11_used": false,
+  "P13_used": false,
+  "protected_hashes_unchanged": true,
+  "actual_hashes": {
+    "models/p14/best_feature_fusion_auto15_model.pth": "2b04b8e2e76e96830b4744d590d01aa0245bdecaf6a41d0a77aeb0203bcec4b0",
+    "models/p12/best_feature_fusion_v2_model.pth": "429a625c266d5746992f4c3349a5e226a5f70e4438f2a458b19926a9ed62a1d4",
+    "models/p10/best_feature_fusion_model.pth": "ea7f09d0e15ca4cf55929641a0ef7b976b7899480959fa6314985da976a721ba",
+    "outputs/p13/p13_report.txt": "889c969d5f5ac5d25c6f54ce6505704ea2dcb342bcea679c8b1da9dd7f51e351",
+    "outputs/p14/p14_report.txt": "d899bd2b9cc1bbea6955b8ff3db205003cd63a9ca9f2b666bc0c7f2b98ba9945",
+    "demo_auto15.py": "611a147e8c7d11c0f99234b3fff587154b895b29f459d9d87a81044705aada31"
+  }
+}

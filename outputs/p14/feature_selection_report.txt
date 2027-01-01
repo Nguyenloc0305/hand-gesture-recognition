@@ -1,0 +1,72 @@
+P14 FEATURE SELECTION REPORT
+
+Candidates: 30 (15 OLD + 15 NEW)
+All statistics and every CV fold use TRAIN only.
+Composite weights: ANOVA=.25, MI=.25, ExtraTrees=.25, priority pairs=.25 (engineering choice).
+Priority pairs: C/Five, Point/V, B/Five, A/C.
+Correlation >= .95 is diagnostic, not blind deletion.
+
+TOP 20
+1. new_index_extension_ratio
+2. old_index_straightness
+3. old_ring_extension
+4. new_index_middle_spread_angle
+5. old_index_middle_distance
+6. old_middle_straightness
+7. old_pinky_straightness
+8. old_ring_straightness
+9. old_middle_extension
+10. old_index_extension
+11. new_index_flexion
+12. new_ring_extension_ratio
+13. old_pinky_extension
+14. new_pinky_extension_ratio
+15. new_middle_extension_ratio
+16. new_ring_flexion
+17. new_pinky_flexion
+18. new_index_pinky_total_spread_angle
+19. new_middle_flexion
+20. old_index_pinky_spread
+
+GREEDY STEPS
+1. old_index_middle_distance: macro=0.757733, priority=0.811783, min=0.641553, score=0.756925
+2. old_ring_extension: macro=0.915103, priority=0.889583, min=0.812115, score=0.899700
+3. new_index_middle_spread_angle: macro=0.920826, priority=0.910200, min=0.838809, score=0.910499
+4. new_middle_flexion: macro=0.943335, priority=0.932556, min=0.897331, score=0.936579
+5. new_index_pinky_total_spread_angle: macro=0.951396, priority=0.940424, min=0.910678, score=0.945130
+6. old_index_extension: macro=0.956015, priority=0.944039, min=0.919918, score=0.950010
+7. old_middle_extension: macro=0.958180, priority=0.946495, min=0.921971, score=0.952222
+8. new_ring_flexion: macro=0.959080, priority=0.948484, min=0.922998, score=0.953353
+9. old_pinky_extension: macro=0.959582, priority=0.948741, min=0.924025, score=0.953858
+10. old_middle_straightness: macro=0.960543, priority=0.949808, min=0.924025, score=0.954744
+11. new_index_extension_ratio: macro=0.960705, priority=0.951797, min=0.925051, score=0.955358
+12. old_index_pinky_spread: macro=0.960565, priority=0.951231, min=0.924025, score=0.955044
+13. new_middle_extension_ratio: macro=0.961145, priority=0.952080, min=0.925051, score=0.955723
+14. new_index_flexion: macro=0.960510, priority=0.951724, min=0.925051, score=0.955207
+15. old_index_straightness: macro=0.960933, priority=0.952198, min=0.925051, score=0.955598
+
+FINAL SELECTED 15
+1. old_index_middle_distance
+2. old_ring_extension
+3. new_index_middle_spread_angle
+4. new_middle_flexion
+5. new_index_pinky_total_spread_angle
+6. old_index_extension
+7. old_middle_extension
+8. new_ring_flexion
+9. old_pinky_extension
+10. old_middle_straightness
+11. new_index_extension_ratio
+12. old_index_pinky_spread
+13. new_middle_extension_ratio
+14. new_index_flexion
+15. old_index_straightness
+
+OLD selected: 8
+NEW selected: 7
+CV Macro F1: 0.960933
+CV priority recall: 0.952198
+CV minimum recall: 0.925051
+Validation used for selection: NO
+Test used: NO
+P13 used: NO

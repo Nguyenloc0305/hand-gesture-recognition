@@ -1,0 +1,12 @@
+{
+  "audit_complete": true,
+  "test_images_inspected": false,
+  "total": 4621,
+  "detected": 4258,
+  "failed": 363,
+  "coverage": 0.921445574550963,
+  "bbox_validation": "PASS",
+  "visual_quality": "PASS",
+  "quality_notes": "Representative crops retain fingertips, thumb, and wrist; 20 percent padding is visually sound. Some boxes touch source-image edges, but no systematic ROI clipping is visible. Overall coverage is 92.14 percent; class-dependent detection bias is material, especially V (86.47 percent) and C (87.80 percent), and must remain an explicit limitation.",
+  "training_allowed": true
+}

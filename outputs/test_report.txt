@@ -1,0 +1,127 @@
+========================================
+P6 FINAL TEST EVALUATION REPORT
+========================================
+Model: MobileNetV2
+Checkpoint: models/best_model.pth
+Checkpoint SHA256: 21052d2d4f686d2d05517fa470d2af7c64b45dc01bc28ede165dfd7c812e6e75
+Checkpoint epoch: 19
+Transfer mode: Feature Extraction
+Weighted loss during training: NO
+Test samples: 813
+Device: cpu
+
+========================================
+FINAL TEST METRICS
+========================================
+Accuracy: 0.918819
+Macro Precision: 0.919502
+Macro Recall: 0.902797
+Macro F1: 0.909646
+Weighted Precision: 0.916360
+Weighted Recall: 0.918819
+Weighted F1: 0.916547
+
+========================================
+VALIDATION VS TEST
+========================================
+Best Validation Accuracy: 0.965602
+Test Accuracy: 0.918819
+Difference (test - validation): -0.046783
+Best Validation Macro F1: 0.964673
+Test Macro F1: 0.909646
+Difference (test - validation): -0.055027
+No statistical significance claim is made from this descriptive gap.
+
+========================================
+PER-CLASS RESULTS
+========================================
+A:
+  Precision: 0.933962
+  Recall: 0.994975
+  F1: 0.963504
+  Support: 199
+B:
+  Precision: 0.976471
+  Recall: 0.943182
+  F1: 0.959538
+  Support: 88
+C:
+  Precision: 1.000000
+  Recall: 0.990196
+  F1: 0.995074
+  Support: 102
+Five:
+  Precision: 0.983193
+  Recall: 0.991525
+  F1: 0.987342
+  Support: 118
+Point:
+  Precision: 0.857759
+  Recall: 0.876652
+  F1: 0.867102
+  Support: 227
+V:
+  Precision: 0.765625
+  Recall: 0.620253
+  F1: 0.685315
+  Support: 79
+
+========================================
+CONFUSION ANALYSIS
+========================================
+Total correct: 747 / 813
+Total incorrect: 66 / 813
+Most common confusion pairs:
+1. V -> Point: 30
+2. Point -> V: 15
+3. Point -> A: 11
+4. B -> A: 2
+5. B -> Point: 2
+6. A -> Point: 1
+7. B -> Five: 1
+8. C -> A: 1
+9. Five -> B: 1
+10. Point -> B: 1
+
+========================================
+CONFIDENCE ANALYSIS
+========================================
+Mean confidence correct: 0.918584
+Mean confidence incorrect: 0.644987
+Incorrect with confidence >= 0.90: 0
+Predictions confidence < 0.50: 22
+Predictions confidence < 0.70: 98
+Predictions confidence < 0.80: 164
+Predictions confidence < 0.90: 269
+
+========================================
+ORIGINAL_GROUP ANALYSIS
+========================================
+complex: support=7, classes=4/6, accuracy=0.714286, macro_f1_present_classes=0.630952
+train: support=794, classes=6/6, accuracy=0.919395, macro_f1_present_classes=0.909623
+uniform: support=12, classes=4/6, accuracy=1.000000, macro_f1_present_classes=1.000000
+Limitation: complex/uniform không chứa class A; subgroup metrics không phải benchmark công bằng tuyệt đối.
+
+========================================
+GENERALIZATION OBSERVATION
+========================================
+Possible generalization gap (descriptive heuristic; no statistical significance claim).
+
+========================================
+LIMITATIONS
+========================================
+- Dataset không có subject ID/video ID.
+- Không thể tuyên bố subject-independent evaluation.
+- Dataset chứa background rõ.
+- Current model là full-frame baseline.
+- Test set chỉ có 813 sample.
+- original_group complex/uniform không bao phủ class A.
+
+========================================
+FINAL STATUS
+========================================
+Test set used: YES — FINAL EVALUATION ONLY
+Training on test: NO
+Model selection using test: NO
+Checkpoint modified: NO
+========================================

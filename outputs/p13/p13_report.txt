@@ -1,0 +1,168 @@
+========================================
+P13 OLD 15 VS NEW 15 LIVE TEST
+========================================
+
+Purpose:
+Determine whether optimized V2 geometric features improve real webcam recognition.
+
+Training: NO
+Test split used: NO
+Ground truth: YES
+Same frames: YES
+Shared MediaPipe: YES
+Shared ROI: YES
+Shared P8 CNN logits: YES
+Session completed: YES
+
+----------------------------------------
+SESSION
+----------------------------------------
+
+Classes: A, B, C, Five, Point, V
+Prepare: 3.0 sec
+Test: 10.0 sec
+Frames: 1176
+
+----------------------------------------
+OLD 15
+----------------------------------------
+
+Checkpoint: models/p10/best_feature_fusion_model.pth
+Accuracy: 0.420918
+Macro F1: 0.476726
+Unknown Rate: 0.572279
+Valid Prediction Rate: 0.427721
+Detected Raw Accuracy: 0.917455
+Detected Raw Macro F1: 0.917256
+Detected Final Accuracy: 0.425623
+Detected Final Macro F1: 0.480829
+Priority Recall Mean: 0.132086
+Hard3 Recall Mean: 0.102986
+
+----------------------------------------
+NEW 15
+----------------------------------------
+
+Checkpoint: models/p12/best_feature_fusion_v2_model.pth
+Accuracy: 0.511054
+Macro F1: 0.581193
+Unknown Rate: 0.483844
+Valid Prediction Rate: 0.516156
+Detected Raw Accuracy: 0.856406
+Detected Raw Macro F1: 0.854751
+Detected Final Accuracy: 0.516767
+Detected Final Macro F1: 0.583636
+Priority Recall Mean: 0.267669
+Hard3 Recall Mean: 0.356893
+
+----------------------------------------
+DELTA NEW - OLD
+----------------------------------------
+
+accuracy: +0.090136
+macro_f1: +0.104467
+unknown_rate: -0.088435
+valid_prediction_rate: +0.088435
+detected_raw_accuracy: -0.061049
+detected_raw_macro_f1: -0.062505
+detected_final_accuracy: +0.091144
+detected_final_macro_f1: +0.102806
+priority_recall_mean: +0.135583
+hard3_recall_mean: +0.253907
+
+----------------------------------------
+PER CLASS FINAL RECALL
+----------------------------------------
+
+A: OLD 1.000000; NEW 1.000000; DELTA +0.000000
+B: OLD 0.994872; NEW 1.000000; DELTA +0.005128
+C: OLD 0.000000; NEW 0.608247; DELTA +0.608247
+Five: OLD 0.086735; NEW 0.280612; DELTA +0.193878
+Point: OLD 0.222222; NEW 0.181818; DELTA -0.040404
+V: OLD 0.219388; NEW 0.000000; DELTA -0.219388
+
+----------------------------------------
+PER CLASS RAW RECALL
+----------------------------------------
+
+A: OLD 1.000000; NEW 1.000000; DELTA +0.000000
+B: OLD 1.000000; NEW 1.000000; DELTA +0.000000
+C: OLD 0.974227; NEW 0.994845; DELTA +0.020619
+Five: OLD 0.765625; NEW 0.848958; DELTA +0.083333
+Point: OLD 0.893939; NEW 0.717172; DELTA -0.176768
+V: OLD 0.866310; NEW 0.566845; DELTA -0.299465
+
+----------------------------------------
+PAIRED ANALYSIS
+----------------------------------------
+
+Both correct: 431
+OLD only correct: 64
+NEW only correct: 170
+Both wrong: 511
+Net NEW improvement: 106
+
+----------------------------------------
+DETECTED-ONLY PAIRED
+----------------------------------------
+
+Both correct: 431
+OLD only correct: 64
+NEW only correct: 170
+Both wrong: 498
+Net NEW improvement: 106
+
+----------------------------------------
+PER CLASS PAIRED
+----------------------------------------
+
+A: OLD-only 0; NEW-only 0; net +0
+B: OLD-only 0; NEW-only 1; net +1
+C: OLD-only 0; NEW-only 118; net +118
+Five: OLD-only 0; NEW-only 38; net +38
+Point: OLD-only 21; NEW-only 13; net -8
+V: OLD-only 43; NEW-only 0; net -43
+
+----------------------------------------
+INFERENCE COST
+----------------------------------------
+
+MediaPipe: 13.127 ms
+ROI CNN: 15.116 ms
+OLD geometry: 0.253 ms
+NEW geometry: 0.294 ms
+OLD fusion: 0.135 ms
+NEW fusion: 0.094 ms
+Combined loop: 30.077 ms
+OLD detected confidence: correct 0.722156; incorrect 0.524975
+NEW detected confidence: correct 0.823232; incorrect 0.545153
+
+----------------------------------------
+INTERPRETATION
+----------------------------------------
+
+Verdict: NEW_15 WORSE
+NEW_15 DID NOT SOLVE LIVE DOMAIN SHIFT: the predefined live-improvement criteria were not met.
+C: final recall delta +0.608247; raw delta +0.020619.
+Five: final recall delta +0.193878; raw delta +0.083333.
+Point: final recall delta -0.040404; raw delta -0.176768.
+V: final recall delta -0.219388; raw delta -0.299465.
+RAW vs gating: residual final-vs-raw Macro-F1 delta +0.166972.
+Incremental NEW-vs-OLD geometry+fusion cost: +0.000 ms.
+No statistical-proof claim is made.
+
+----------------------------------------
+LIMITATIONS
+----------------------------------------
+
+- One live session.
+- Same user/camera/environment.
+- Consecutive frames are correlated.
+- P11 historically informed feature redesign.
+- No P11 frames used for training.
+- No dataset test split used.
+- This is deployment validation, not a subject-independent benchmark.
+
+========================================
+P13 PASS
+========================================

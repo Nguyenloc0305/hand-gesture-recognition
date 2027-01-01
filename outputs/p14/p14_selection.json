@@ -1,0 +1,7 @@
+{
+  "verdict": "SELECTED",
+  "reason": "Macro tolerance=PASS; priority tolerance=PASS; min-recall major-degradation guard (0.020)=PASS. Engineering heuristics, not significance tests.",
+  "macro_tolerance": 0.002,
+  "priority_tolerance": 0.005,
+  "min_recall_major_degradation_threshold": 0.02
+}

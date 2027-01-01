@@ -1,0 +1,20 @@
+{
+  "roi_checkpoint": "models\\p8\\best_roi_model.pth",
+  "fullframe_checkpoint": "models\\p7\\best_weighted_model.pth",
+  "camera_index": 0,
+  "roi_padding": 0.2,
+  "mediapipe_detection_confidence": 0.5,
+  "mediapipe_tracking_confidence": 0.5,
+  "roi_confidence_threshold": 0.8,
+  "fallback_confidence_threshold": 0.85,
+  "smoothing_window": 7,
+  "stable_frames": 5,
+  "cooldown": 1.5,
+  "hand_grace_frames": 5,
+  "mirror": false,
+  "device": "cpu",
+  "actions_enabled": false,
+  "camera_data_processing": "local_only",
+  "test_set_used": false,
+  "training": false
+}

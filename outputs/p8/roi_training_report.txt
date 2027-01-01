@@ -1,0 +1,35 @@
+========================================
+P8 ROI TRAINING REPORT
+========================================
+Model: MobileNetV2
+Input: MediaPipe Hand ROI
+Pretrained: ImageNet
+Transfer: Feature Extraction
+Weighted loss: YES
+ROI padding: 0.20
+Detection confidence: 0.50
+Test used: NO
+
+Train total: 3807
+Train detected: 3504
+Train coverage: 0.920410
+Validation total: 814
+Validation detected: 754
+Validation coverage: 0.926290
+Class weights: {'A': 0.6666666666666666, 'B': 1.5129533678756477, 'C': 1.3838862559241707, 'Five': 1.1081593927893738, 'Point': 0.5995893223819302, 'V': 1.8307210031347962}
+
+Best epoch: 17
+Val detected-subset Accuracy: 0.985411
+Val detected-subset Macro F1: 0.983888
+Effective correct rate: 0.912776
+V Recall: 0.985915
+V F1: 0.933333
+Point Recall: 0.965686
+Point F1: 0.977667
+V -> Point: 1
+Point -> V: 7
+Training time: 2135.92 seconds
+
+Classifier metrics apply only to detected validation samples; effective correct rate counts detector failures as system failures.
+Test evaluation: NOT PERFORMED
+========================================

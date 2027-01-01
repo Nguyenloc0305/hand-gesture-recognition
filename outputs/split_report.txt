@@ -1,0 +1,66 @@
+DATASET SUMMARY
+========================================
+Dataset root: dataset/
+Total images: 5434
+Classes: A, B, C, Five, Point, V
+A: 1329
+B: 589
+C: 684
+Five: 788
+Point: 1514
+V: 530
+
+DUPLICATE ANALYSIS
+========================================
+Exact duplicate pairs: 1
+Same-class exact duplicate pairs: 1
+Cross-class exact duplicate pairs: 0
+Near-duplicate pairs: 12201
+Cross-class near-duplicate pairs: 260
+Near-duplicate threshold: pHash Hamming distance <= 4
+
+SEQUENCE ANALYSIS
+========================================
+Possible temporal correlation: Có; filename có các numeric index liên tiếp.
+Method: nhóm mô tả các index liên tiếp theo class + original_group.
+Limitation: index không chứng minh cùng video/người, nên sequence_group suy luận không dùng để split.
+
+SPLIT STRATEGY
+========================================
+Group-aware split.
+Mọi connected component tạo bởi exact duplicate và pHash near-duplicate được giữ cùng split.
+Có 2428 component; 548 component nhiều ảnh; lớn nhất 85 ảnh.
+Phân bổ greedy nhiều lần với seed=42, tối ưu tỷ lệ class và tổng 70/15/15.
+
+SPLIT SIZE
+========================================
+Train: 3807 (70.06%)
+Validation: 814 (14.98%)
+Test: 813 (14.96%)
+
+PER-CLASS DISTRIBUTION
+========================================
+A: train=931, val=199, test=199
+B: train=413, val=88, test=88
+C: train=479, val=103, test=102
+Five: train=552, val=118, test=118
+Point: train=1060, val=227, test=227
+V: train=372, val=79, test=79
+
+DATA LEAKAGE CHECK
+========================================
+Filepath leakage: 0
+Exact duplicate leakage: 0
+Near-duplicate crossing split: 0
+
+WARNINGS
+========================================
+- Có 260 near-duplicate pair khác class; pHash similarity không tự động có nghĩa sai nhãn.
+- original_group train/complex/uniform chỉ là metadata, không dùng làm split.
+
+LIMITATIONS
+========================================
+- Dataset không có subject ID hoặc video ID.
+- Không thể đảm bảo subject-independent evaluation.
+- Sequence chỉ suy luận từ filename/pHash; không giả tạo subject ID.
+- Reproducibility seed=42: PASS.

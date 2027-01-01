@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "static_only": true,
+  "webcam_opened": false,
+  "detected_validation_sample": "dataset/A/A-train0030.bmp",
+  "output_shape": [
+    1,
+    6
+  ],
+  "pool_shape": [
+    30
+  ],
+  "selected_shape": [
+    1,
+    15
+  ],
+  "protected_hashes_unchanged": true,
+  "p10_protected": true,
+  "p12_protected": true,
+  "p13_protected": true,
+  "test_used": false,
+  "p13_used_for_selection": false,
+  "roi_cnn_frozen": true,
+  "actual_hashes": {
+    "models/p10/best_feature_fusion_model.pth": "ea7f09d0e15ca4cf55929641a0ef7b976b7899480959fa6314985da976a721ba",
+    "models/p12/best_feature_fusion_v2_model.pth": "429a625c266d5746992f4c3349a5e226a5f70e4438f2a458b19926a9ed62a1d4",
+    "outputs/p13/p13_report.txt": "889c969d5f5ac5d25c6f54ce6505704ea2dcb342bcea679c8b1da9dd7f51e351",
+    "demo_after.py": "8e244b03438bba4ce3f060b7c24ee6ee0e5e7cabf63a204ad969e3a720d1c2ad",
+    "demo_optimized.py": "3c276bd1e00d6defb606a89b47f8f2fdcb976d9ab83507d93c88c52a1b900398",
+    "live_compare.py": "764f22cccc184c248931cd3bb35bfd2787f0adc6e94798ac2ff1f43cadf14b01",
+    "live_compare_features.py": "ddc82dbe6e55065f39794ef04bd0316903bb96c1daed9e417082cfc67da2c0ea"
+  }
+}

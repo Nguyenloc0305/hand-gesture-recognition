@@ -1,0 +1,55 @@
+========================================
+P9 REAL-TIME HYBRID WEBCAM REPORT
+========================================
+ROI checkpoint: models\p8\best_roi_model.pth
+Full-frame checkpoint: models\p7\best_weighted_model.pth
+Device: cpu
+Camera: 0 (OPEN and frame-read PASS)
+MediaPipe: enabled (video tracking mode)
+ROI padding: 0.20
+Detection threshold: 0.50
+Tracking threshold: 0.50
+ROI confidence threshold: 0.80
+Fallback threshold: 0.85
+Smoothing: moving average; resets on source switch
+Window: 7
+Stable frames: 5
+Cooldown: 1.5 sec
+Hand grace frames: 5
+Mirror: False
+Actions enabled: False
+
+========================================
+RUNTIME
+========================================
+Frames processed: 416
+ROI frames: 317
+Fallback frames: 99
+No-hand frames: 77
+Unknown frames: 244
+Average FPS: 20.209
+Average inference time: 32.263 ms
+
+========================================
+GESTURE COUNTS
+========================================
+A: 0
+B: 68
+C: 0
+Five: 22
+Point: 5
+V: 0
+Unknown: 244
+No hand: 77
+
+========================================
+LIMITATIONS
+========================================
+- Webcam domain differs from the dataset.
+- No explicit no-hand class exists.
+- MediaPipe may fail on blur/occlusion.
+- Full-frame fallback can produce false positives without hand gating.
+- CPU inference FPS may be limited.
+- Runtime session has no ground-truth; no live accuracy is claimed.
+- Camera frames are processed locally and are not saved/uploaded by default.
+========================================

@@ -1,0 +1,12 @@
+{
+  "primary_metric": "validation_macro_f1",
+  "near_equivalent_threshold": 0.002,
+  "selected_feature_set": "NEW_15",
+  "selected_checkpoint": "models/p12/best_feature_fusion_v2_model.pth",
+  "reason": "E2 validation Macro F1 is at least E1 with the controlled architecture and same validation frames.",
+  "e2_minus_e1_macro_f1": 0.0,
+  "priority_recall_mean_change": 0.0,
+  "minimum_A_B_V_recall_change": 0.0,
+  "test_used": false,
+  "p11_frames_used": false
+}

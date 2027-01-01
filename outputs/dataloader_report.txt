@@ -1,0 +1,58 @@
+========================================
+P3 DATA LOADER REPORT
+========================================
+Dataset: 5434 images
+Classes: 6
+
+Class mapping:
+A -> 0
+B -> 1
+C -> 2
+Five -> 3
+Point -> 4
+V -> 5
+
+Image size: 224x224
+Resize method: Aspect-ratio preserving + symmetric padding (fill=0)
+Normalization: ImageNet mean/std
+
+Train augmentation:
+- RandomRotation: +/-10 degrees
+- RandomAffine: translation 5%, scale 0.95-1.05
+- ColorJitter: brightness/contrast 0.1, saturation 0.05
+- Horizontal flip: DISABLED by default
+Validation augmentation: None
+Test augmentation: None
+
+Train samples: 3807
+Validation samples: 814
+Test samples: 813
+Batch size: 32
+Train batch shape: (32, 3, 224, 224)
+Validation batch shape: (32, 3, 224, 224)
+Test batch shape: (32, 3, 224, 224)
+NaN: 0
+Inf: 0
+Missing files: 0
+
+Class weights: N / (C * n_i), chưa áp dụng ở P3
+A: 0.681525
+B: 1.536320
+C: 1.324635
+Five: 1.149457
+Point: 0.598585
+V: 1.705645
+
+Horizontal flip: DISABLED by default
+Vertical flip: NOT USED
+Data split: FROZEN from P2
+WeightedRandomSampler: NOT USED
+ROI/MediaPipe/training: NOT USED
+Train DataLoader reproducibility (same seed): PASS
+
+VISUAL AUGMENTATION REVIEW
+- Rotation +/-10 degrees không quá mạnh.
+- Không thấy ngón tay/bàn tay bị crop mất trong các mẫu đã kiểm tra.
+- Padding cân đối; aspect ratio được giữ, không kéo méo bàn tay.
+- Gesture vẫn nhận ra rõ sau affine và color jitter nhẹ.
+========================================

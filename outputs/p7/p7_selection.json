@@ -1,0 +1,11 @@
+{
+  "primary_metric": "validation_macro_f1",
+  "near_equivalent_threshold": 0.002,
+  "threshold_interpretation": "engineering heuristic, not statistical significance",
+  "baseline": "E0_baseline",
+  "selected_experiment": "E1_weighted_feature",
+  "selected_checkpoint": "models/p7/best_weighted_model.pth",
+  "reason": "Highest validation Macro F1.",
+  "test_used_for_selection": false,
+  "test_evaluation_in_p7": "NOT PERFORMED"
+}

@@ -1,0 +1,83 @@
+========================================
+P7 CONTROLLED IMPROVEMENT REPORT
+========================================
+Objective: Improve validation generalization, especially V / Point discrimination.
+Test set used for tuning: NO
+
+========================================
+E0 — BASELINE
+========================================
+Transfer: Feature Extraction
+Weighted loss: NO
+Val Accuracy: 0.965602
+Val Macro F1: 0.964673
+Historical Test Accuracy: 0.918819
+Historical Test Macro F1: 0.909646
+Historical values shown for context only. NOT used for P7 selection.
+
+========================================
+E1 — WEIGHTED LOSS
+========================================
+Best epoch: 17
+Val Loss: 0.170226
+Val Accuracy: 0.969287
+Val Macro Precision: 0.965201
+Val Macro Recall: 0.971263
+Val Macro F1: 0.968053
+Val Weighted F1: 0.969406
+V: Precision=0.880952, Recall=0.936709, F1=0.907975
+Point: Precision=0.968326, Recall=0.942731, F1=0.955357
+V -> Point: 4
+Point -> V: 9
+Training time: 2211.12 seconds
+Overfitting check: no large train-validation divergence by the simple descriptive heuristic
+
+========================================
+E2 — PARTIAL FINE-TUNING
+========================================
+Best epoch: 1
+Val Loss: 0.112355
+Val Accuracy: 0.964373
+Val Macro Precision: 0.962785
+Val Macro Recall: 0.961552
+Val Macro F1: 0.962141
+Val Weighted F1: 0.964449
+V: Precision=0.862500, Recall=0.873418, F1=0.867925
+Point: Precision=0.942731, Recall=0.942731, F1=0.942731
+V -> Point: 10
+Point -> V: 10
+Training time: 466.04 seconds
+BatchNorm strategy: frozen blocks stay in eval mode; only the unfrozen final logical block may update.
+Overfitting check: no large train-validation divergence by the simple descriptive heuristic
+
+========================================
+COMPARISON
+========================================
+Best Validation Macro F1: E1_weighted_feature
+Best V Recall: E1_weighted_feature (0.936709)
+Best V F1: E1_weighted_feature (0.907975)
+Lowest V<->Point confusion: E1_weighted_feature (13)
+Selected experiment: E1_weighted_feature
+Selected checkpoint: models/p7/best_weighted_model.pth
+Reason: Highest validation Macro F1.
+
+========================================
+INTERPRETATION
+========================================
+Weighted loss V Recall change vs E0: +0.063291.
+Weighted loss V F1 change vs E0: +0.011872.
+Partial fine-tuning V Recall change vs E0: +0.000000.
+Partial fine-tuning V F1 change vs E0: -0.028179.
+Weighted loss: A/B/C/Five F1 change vs E0: A=+0.002258, B=+0.000131, C=+0.000047, Five=-0.004327; no large degradation observed (0.02 engineering flag).
+Partial fine-tuning: A/B/C/Five F1 change vs E0: A=+0.004802, B=+0.005780, C=+0.004878, Five=-0.000145; no large degradation observed (0.02 engineering flag).
+Per-class results are descriptive validation comparisons; no statistical significance claim.
+
+========================================
+LIMITATIONS
+========================================
+- Test set đã được sử dụng một lần ở P6; P7 không chạy hoặc dùng test để chọn model.
+- Dataset không có subject/video ID.
+- Full-frame model vẫn có thể học background.
+- V có support thấp hơn Point.
+- P7 chưa sử dụng hand ROI/MediaPipe.
+========================================

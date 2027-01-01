@@ -1,0 +1,74 @@
+========================================
+P4 MODEL ARCHITECTURE REPORT
+========================================
+Task: 6-class Hand Gesture Recognition
+Classes: A, B, C, Five, Point, V
+Input: 3 x 224 x 224
+Preprocessing: ImageNet normalization
+Device: cpu
+Softmax in model: NO (raw logits)
+
+========================================
+MOBILENETV2
+========================================
+Pretrained: YES
+Output classes: 6
+Output layer: Sequential(
+  (0): Dropout(p=0.2, inplace=False)
+  (1): Linear(in_features=1280, out_features=6, bias=True)
+)
+Total parameters: 2,231,558
+Feature extraction mode:
+  Trainable: 7,686
+  Frozen: 2,223,872
+Full fine-tuning mode:
+  Trainable: 2,231,558
+  Frozen: 0
+Partial unfreeze (last logical block) trainable: 419,846
+Approx parameter memory: 8.51 MB
+  (parameter tensors only; not checkpoint/runtime memory)
+Forward input: (2, 3, 224, 224)
+Forward output: (2, 6)
+NaN logits: 0
+Inf logits: 0
+Feature extraction: PASS
+Full fine-tuning: PASS
+Partial unfreeze: PASS
+Classifier reproducibility: PASS
+Forward test: PASS
+
+========================================
+RESNET18
+========================================
+Pretrained: YES
+Output classes: 6
+Output layer: Linear(in_features=512, out_features=6, bias=True)
+Total parameters: 11,179,590
+Feature extraction mode:
+  Trainable: 3,078
+  Frozen: 11,176,512
+Full fine-tuning mode:
+  Trainable: 11,179,590
+  Frozen: 0
+Partial unfreeze (last logical block) trainable: 8,396,806
+Approx parameter memory: 42.65 MB
+  (parameter tensors only; not checkpoint/runtime memory)
+Forward input: (2, 3, 224, 224)
+Forward output: (2, 6)
+NaN logits: 0
+Inf logits: 0
+Feature extraction: PASS
+Full fine-tuning: PASS
+Partial unfreeze: PASS
+Classifier reproducibility: PASS
+Forward test: PASS
+
+========================================
+DEFAULT MODEL
+========================================
+MobileNetV2
+Reason: lightweight architecture suitable for real-time webcam inference.
+Baseline transfer mode: Feature Extraction
+Training status: NOT TRAINED
+No loss, optimizer, scheduler, metric evaluation or checkpoint was created.
+========================================

@@ -1,0 +1,77 @@
+========================================
+P8 MEDIAPIPE ROI EXPERIMENT
+========================================
+Objective: Compare full-frame and hand-ROI representations.
+Test used: NO
+
+========================================
+DETECTION COVERAGE
+========================================
+Train coverage: 0.920410
+Validation coverage: 0.926290
+Validation detector failures: 60
+Coverage is 90-95%: continuation is allowed with an explicit engineering limitation.
+Class-dependent detector bias exists, particularly for V and C.
+
+========================================
+FULL-FRAME REFERENCE
+========================================
+Model: P7 E1 Weighted MobileNetV2
+Validation all Accuracy: 0.969287
+Validation all Macro F1: 0.968053
+V Recall: 0.936709
+V F1: 0.907975
+
+========================================
+FAIR DETECTED-SUBSET COMPARISON
+========================================
+Full-frame support: 754
+Full-frame Accuracy: 0.966844
+Full-frame Macro F1: 0.965045
+Full-frame V Recall: 0.929577
+Full-frame V F1: 0.897959
+ROI support: 754
+ROI Accuracy: 0.985411
+ROI Macro F1: 0.983888
+ROI V Recall: 0.985915
+ROI V F1: 0.933333
+
+========================================
+SYSTEM LEVEL ROI
+========================================
+Validation coverage: 0.926290
+Effective correct rate: 0.912776
+Detector failures: 60
+
+========================================
+V / POINT ANALYSIS
+========================================
+Full-frame detected subset V -> Point: 4
+Full-frame detected subset Point -> V: 9
+ROI V -> Point: 1
+ROI Point -> V: 7
+
+========================================
+INTERPRETATION
+========================================
+ROI classifier-only Macro F1 change vs fair full-frame subset: +0.018843.
+ROI effective correct-rate change vs full-frame all-validation accuracy: -0.056511.
+ROI was trained separately from ImageNet initialization; feeding ROI into the full-frame classifier is not used as an ROI result.
+ROI reduces background context but does not remove background completely.
+Visual review found 20% padding sound without systematic fingertip cropping.
+Webcam suitability remains unverified because this is an offline image experiment.
+No statistical-significance claim is made.
+
+Selected input strategy: hybrid_candidate
+Reason: ROI classifier is competitive, but 92.63% validation coverage makes ROI-only deployment risky; consider fallback in P9.
+
+========================================
+LIMITATIONS
+========================================
+- MediaPipe detection depends on image quality.
+- Dataset resolution is low.
+- Test set was not used.
+- Dataset has no subject/video ID.
+- ROI experiment uses offline images; webcam domain shift is not evaluated.
+- V and C have lower detector coverage than the overall dataset.
+========================================
